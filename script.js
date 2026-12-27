@@ -701,36 +701,48 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
    -------------------------------------------------------------------------- */
 (() => {
   const gallery = $('#cert-gallery');
+  const filterWrap = $('#cert-filters');
   if (!gallery) return;
 
   const CERTS = [
-    { issuer: 'Oracle', title: 'Oracle Cloud Infrastructure 2025 Foundations Associate', src: 'IMG-20260530-WA0014.jpg' },
-    { issuer: 'HCL GUVI Hackathon', title: 'Certificate of Appreciation — UI/UX Design Winner', src: 'IMG-20260530-WA0009.jpg' },
-    { issuer: 'Infosys Springboard', title: 'Python Concurrent Programming', src: 'IMG-20260530-WA0013.jpg' },
-    { issuer: 'E-Box Projects Lab', title: 'Generative AI Internship Certificate', src: 'EBPL_GenAI_Certificate.png' },
-    { issuer: 'CodeBind Technologies', title: 'Python & AI/ML Internship Certificate', src: 'cropped_IMG20260711205716.jpg' },
-    { issuer: 'CodeBind Technologies', title: 'DocMind AI Project Completion Certificate', src: 'cropped_IMG20260711205705.jpg' },
-    { issuer: 'CodeBind Technologies', title: 'Data Science Workshop Certificate', src: 'cropped_IMG20260711205738.jpg' },
-    { issuer: 'CodeBind Technologies', title: 'Corporate Training Placement Aptitude Test', src: 'cropped_IMG20260711205808.jpg' },
-    { issuer: 'HCL GUVI', title: 'Software Development Internship Offer Letter', src: 'IMG-20260530-WA0012.jpg' },
-    { issuer: 'TVK Technologies', title: 'Digital Marketing & AI Internship Completion', src: 'cropped_IMG20260711205515.jpg' },
-    { issuer: 'CSC Computer Education', title: 'Honours Diploma in Computer Applications (HDCA)', src: 'IMG-20260530-WA0005.jpg' },
-    { issuer: 'District Sports Competition', title: 'Athletics (1500m) — District Winner (3rd Place)', src: 'WhatsApp Image 2026-05-31 at 12.30.23 PM.jpeg' }
+    { cat: 'cloud-ai', issuer: 'Oracle', title: 'Oracle Cloud Infrastructure 2025 Foundations Associate', src: 'IMG-20260530-WA0014.jpg' },
+    { cat: 'awards', issuer: 'HCL GUVI Hackathon', title: 'Certificate of Appreciation — UI/UX Design Winner', src: 'IMG-20260530-WA0009.jpg' },
+    { cat: 'cloud-ai', issuer: 'Infosys Springboard', title: 'Python Concurrent Programming', src: 'IMG-20260530-WA0013.jpg' },
+    { cat: 'internship', issuer: 'E-Box Projects Lab', title: 'Generative AI Internship Certificate', src: 'EBPL_GenAI_Certificate.png' },
+    { cat: 'internship', issuer: 'CodeBind Technologies', title: 'Python & AI/ML Internship Certificate', src: 'cropped_IMG20260711205716.jpg' },
+    { cat: 'internship', issuer: 'CodeBind Technologies', title: 'DocMind AI Project Completion Certificate', src: 'cropped_IMG20260711205705.jpg' },
+    { cat: 'cloud-ai', issuer: 'CodeBind Technologies', title: 'Data Science Workshop Certificate', src: 'cropped_IMG20260711205738.jpg' },
+    { cat: 'awards', issuer: 'CodeBind Technologies', title: 'Corporate Training Placement Aptitude Test', src: 'cropped_IMG20260711205808.jpg' },
+    { cat: 'internship', issuer: 'HCL GUVI', title: 'Software Development Internship Offer Letter', src: 'IMG-20260530-WA0012.jpg' },
+    { cat: 'internship', issuer: 'TVK Technologies', title: 'Digital Marketing & AI Internship Completion', src: 'cropped_IMG20260711205515.jpg' },
+    { cat: 'cloud-ai', issuer: 'CSC Computer Education', title: 'Honours Diploma in Computer Applications (HDCA)', src: 'IMG-20260530-WA0005.jpg' },
+    { cat: 'awards', issuer: 'District Sports Competition', title: 'Athletics (1500m) — District Winner (3rd Place)', src: 'WhatsApp Image 2026-05-31 at 12.30.23 PM.jpeg' }
   ];
 
-  gallery.innerHTML = CERTS.map(
-    (c) => `
-    <button type="button" class="cert-tile" data-lightbox-src="${c.src}" data-lightbox-title="${c.issuer} — ${c.title}">
-      <div>
-        <small class="mono">${c.issuer}</small>
-        <h4>${c.title}</h4>
-      </div>
-      <span class="view-hint">View Credential ↗</span>
-    </button>
-  `
-  ).join('');
+  function renderCerts(cat = 'all') {
+    const items = cat === 'all' ? CERTS : CERTS.filter((c) => c.cat === cat);
+    gallery.innerHTML = items.map(
+      (c) => `
+      <button type="button" class="cert-tile" data-lightbox-src="${c.src}" data-lightbox-title="${c.issuer} — ${c.title}">
+        <div>
+          <small class="mono">${c.issuer}</small>
+          <h4>${c.title}</h4>
+        </div>
+        <span class="view-hint">View Credential ↗</span>
+      </button>
+    `
+    ).join('');
+    bindLightboxTriggers(gallery);
+  }
 
-  bindLightboxTriggers(gallery);
+  filterWrap?.querySelectorAll('.cert-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterWrap.querySelectorAll('.cert-filter-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      renderCerts(btn.dataset.cat);
+    });
+  });
+
+  renderCerts('all');
 })();
 
 /* --------------------------------------------------------------------------
@@ -853,6 +865,20 @@ function bindLightboxTriggers(root = document) {
         s.style.transform = `scaleY(${k.toFixed(3)})`;
       });
     }
+  }
+
+  // 3D Face Card pointer tilt
+  const card3d = $('#hero-3d-card');
+  if (card3d && !RM) {
+    const heroSec = $('#home');
+    heroSec?.addEventListener('pointermove', (e) => {
+      const rx = (e.clientY / innerHeight - 0.5) * -14;
+      const ry = (e.clientX / innerWidth - 0.5) * 18;
+      card3d.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+    heroSec?.addEventListener('pointerleave', () => {
+      card3d.style.transform = '';
+    });
   }
 
   addEventListener('scroll', onScroll, { passive: true });
