@@ -221,42 +221,42 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     },
     {
       num: '04',
-      title: 'Hospital Booking Agent',
-      category: 'UI/UX Design Winner',
-      year: '2025',
-      status: 'Hackathon Win',
-      metric: '5 → 3 Taps',
-      metricLabel: 'Flow depth reduced',
-      isUxMock: true,
-      alt: 'Hospital Appointment Booking Agent for Elderly People UI/UX Prototype',
-      desc: 'National-level winning UI/UX project at HCL GUVI Engineering Hackathon 2025. Designed 10+ accessible mobile screens in Figma with a reusable component library and responsive HTML5/CSS3 implementation for elderly patients.',
-      stack: ['Figma', 'HTML5', 'CSS3', 'Wireframing', 'Prototyping', 'Accessibility']
+      title: 'M.C.N.U.P.D.A. School Portal',
+      category: 'Client Full-Stack CMS',
+      year: '2026',
+      status: 'Production',
+      metric: '31 Tables',
+      metricLabel: 'Bilingual EN / தமிழ்',
+      img: 'download.jpg',
+      alt: 'M.C.N.U.P.D.A. Government-Aided Higher Secondary School Website & CMS',
+      desc: 'Official bilingual (English & தமிழ்) school website, Student Portal, and 19-tab Admin CMS built for M.C.N.U.P.D.A. Higher Secondary School (Est. 1921, M. Chinnaiyapuram) using PHP, MySQL (31 tables/views), and 35 public modules.',
+      stack: ['PHP', 'MySQL', 'HTML5/CSS3', 'JavaScript', '19-Tab CMS']
     },
     {
       num: '05',
-      title: 'AI Movie Recommender',
-      category: 'Machine Learning',
+      title: 'Hospital Booking Agent',
+      category: 'UI/UX Design Only',
       year: '2025',
-      status: 'Completed',
-      metric: 'Cosine Sim',
-      metricLabel: 'Content filtering',
-      img: 'download (1).jpg',
-      alt: 'AI Movie Recommendation System Interface',
-      desc: 'Intelligent movie recommendation engine built with Python, Pandas, and Scikit-Learn. Analyzes metadata and user genre preferences using content-based filtering and cosine similarity for instant recommendations.',
-      stack: ['Python', 'Scikit-Learn', 'Pandas', 'NLP']
+      status: 'Hackathon Win',
+      metric: '5 → 3 Taps',
+      metricLabel: 'UI/UX Design Only',
+      isUxMock: true,
+      alt: 'Hospital Appointment Booking Agent for Elderly People UI/UX Prototype',
+      desc: 'National-level winning UI/UX Design project at HCL GUVI Engineering Hackathon 2025. Focused purely on accessible UI/UX — 10+ mobile screens in Figma, reusable design system tokens, and responsive HTML5/CSS3 prototypes.',
+      stack: ['UI/UX Only', 'Figma', 'HTML5', 'CSS3', 'Wireframing', 'Prototyping']
     },
     {
       num: '06',
-      title: 'Student Management System',
-      category: 'Web & Database',
-      year: '2024',
-      status: 'Completed',
-      metric: 'PHP + SQL',
-      metricLabel: 'Relational schema',
-      img: 'download.jpg',
-      alt: 'Student Management System Platform',
-      desc: 'Comprehensive web-based academic administration platform for managing student records, attendance tracking, and structured MySQL database operations with clean responsive interfaces.',
-      stack: ['HTML5', 'CSS3', 'PHP', 'MySQL']
+      title: 'AI Movie Recommender',
+      category: 'UI/UX Design Only',
+      year: '2025',
+      status: 'UI Concept',
+      metric: 'UI/UX Only',
+      metricLabel: 'Frontend Design',
+      img: 'download (1).jpg',
+      alt: 'AI Movie Recommendation System UI/UX Design',
+      desc: 'Clean, modern UI/UX design concept for an AI-powered movie discovery and recommendation interface, focusing on genre filtering cards, visual hierarchy, and intuitive browsing flows.',
+      stack: ['UI/UX Design Only', 'Figma', 'HTML5', 'CSS3']
     }
   ];
 
@@ -464,25 +464,23 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
       certTitle: 'TVK Technologies — Internship Completion Letter'
     },
     {
-      co: 'HCL GUVI Internship',
-      badge: 'HG',
-      color: 'linear-gradient(145deg, #C93712, #6E1B06)',
-      yr: 'Jan – Mar 2026',
-      type: 'Internship',
-      role: 'Software Development Intern',
-      loc: 'Chennai, India',
-      summary: 'Worked on industry-oriented software development practices, collaborating with technical mentors on structured project workflows, documentation, and real-world engineering problem solving.',
+      co: 'M.C.N.U.P.D.A. School',
+      badge: 'SC',
+      color: 'linear-gradient(145deg, #1E3A8A, #0F172A)',
+      yr: '2026',
+      type: 'Client Delivery',
+      role: 'Full-Stack Web Developer (Govt-Aided School)',
+      loc: 'M. Chinnaiyapuram, TN',
+      summary: 'Designed and built the official bilingual (EN / தமிழ்) school website, Student Portal, and 19-tab Admin CMS for M.C.N.U.P.D.A. Higher Secondary School (Est. 1921).',
       highlights: [
-        'Industry-aligned software development training',
-        'Technical documentation & agile collaboration',
-        'Built Hospital Appointment Booking Agent UI/UX'
+        'Engineered 35 public modules with bilingual EN/தமிழ் support',
+        'Built 19-tab Admin CMS & Student Portal with MySQL',
+        'Designed 31 database tables/views & automated SQL backup'
       ],
       metrics: [
-        ['Program', 'HCL GUVI Software Dev'],
-        ['Duration', 'Jan – Mar 2026']
-      ],
-      certSrc: 'IMG-20260530-WA0012.jpg',
-      certTitle: 'HCL GUVI — Internship Offer Letter'
+        ['Database', '31 MySQL Tables & Views'],
+        ['Stack', 'PHP · MySQL · Responsive UI']
+      ]
     },
     {
       co: 'HCL GUVI Hackathon',
@@ -492,11 +490,11 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
       type: 'Hackathon Win',
       role: 'National UI/UX Design Winner',
       loc: 'National Level Competition',
-      summary: 'Awarded Certificate of Appreciation at HCL GUVI Engineering Hackathon 2025 for designing the Hospital Appointment Booking Agent for Elderly People.',
+      summary: 'Awarded Certificate of Appreciation at HCL GUVI Engineering Hackathon 2025 for designing the Hospital Appointment Booking Agent for Elderly People (UI/UX Design).',
       highlights: [
         'Designed 10+ accessible mobile screens in Figma',
         'Created reusable design system component tokens',
-        'Translated prototypes into responsive HTML5/CSS3'
+        'Reduced appointment booking flow from 5 to 3 taps'
       ],
       metrics: [
         ['Impact Metric', '5 → 3 Taps Booking Flow'],
@@ -506,43 +504,22 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
       certTitle: 'HCL GUVI Engineering Hackathon 2025 — Certificate of Appreciation'
     },
     {
-      co: 'E-Box Projects Lab',
-      badge: 'EB',
+      co: 'Jamal Mohamed College',
+      badge: 'PP',
       color: 'linear-gradient(145deg, #C98A00, #6B4700)',
-      yr: 'Oct 2025',
-      type: 'Internship',
-      role: 'Generative AI Intern',
-      loc: 'EBPL',
-      summary: 'Completed specialized Generative AI internship training covering LLM prompting, Python API orchestration, and Retrieval-Augmented Generation (RAG) workflows.',
+      yr: '2026',
+      type: 'Paper Presentation',
+      role: 'IEEE Research & Technical Presenter',
+      loc: 'Autonomous Symposium',
+      summary: 'Presented technical paper research including ScamParry (Local Multilingual Scam Defense) at Jamal Mohamed College (Autonomous), alongside Keffi AI at Naan Mudhalvan.',
       highlights: [
-        'LLM prompting & system design fundamentals',
-        'Python API integration & orchestration',
-        'RAG pipeline architecture exploration'
+        'Prepared IEEE conference paper & presentation deck',
+        'Benchmarked local multilingual scam defense models',
+        'Presented Keffi AI to 10+ judges at Niral Thiruvizha'
       ],
       metrics: [
-        ['Domain', 'Generative AI & LLMs'],
-        ['Status', 'Certified Completion']
-      ],
-      certSrc: 'EBPL_GenAI_Certificate.png',
-      certTitle: 'EBPL — Generative AI Internship Certificate'
-    },
-    {
-      co: 'UCE Panruti (Anna Univ)',
-      badge: 'BE',
-      color: 'linear-gradient(145deg, #161616, #3A3A3A)',
-      yr: '2023 – 2027',
-      type: 'Education',
-      role: 'B.E. Computer Science & Engineering (Honours)',
-      loc: 'Panruti, Tamil Nadu',
-      summary: 'Pursuing B.E. CSE (Honours) at University College of Engineering, Panruti. Maintaining an official CGPA of 8.34 / 10.00 while actively presenting state-level AI projects.',
-      highlights: [
-        'Current Official CGPA: 8.34 / 10.00',
-        'Presented Keffi AI at Naan Mudhalvan Niral Thiruvizha',
-        'HSC: 477/600 (79.5%) · Computer Science: 94/100'
-      ],
-      metrics: [
-        ['CGPA', '8.34 / 10.00'],
-        ['Batch', '2023 – 2027 (Honours)']
+        ['Research', 'ScamParry & Keffi AI'],
+        ['Venue', 'Jamal Mohamed College & UCE Panruti']
       ]
     }
   ];
@@ -664,7 +641,7 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
 
   let active = 0;
 
-  function render() {
+  function render(popInspector = false) {
     pillsEl.innerHTML = TOOLS.map(
       (t, i) => `
       <button type="button" class="tool-btn ${i === active ? 'on' : ''}" data-idx="${i}">
@@ -675,10 +652,15 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     ).join('');
 
     $$('.tool-btn', pillsEl).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        active = Number(btn.dataset.idx);
-        render();
-      });
+      const activate = () => {
+        const nextIdx = Number(btn.dataset.idx);
+        if (nextIdx === active) return;
+        active = nextIdx;
+        render(true);
+      };
+      btn.addEventListener('pointerenter', activate);
+      btn.addEventListener('focus', activate);
+      btn.addEventListener('click', activate);
     });
 
     const t = TOOLS[active];
@@ -688,52 +670,114 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
       <p>${t.desc}</p>
       <div class="tool-meta">
         <span>Tool ${String(active + 1).padStart(2, '0')} of ${TOOLS.length}</span>
-        <span>Zero handoffs</span>
+        <span>Hover any skill to inspect →</span>
       </div>
     `;
+
+    if (popInspector) {
+      inspectorEl.classList.remove('pop');
+      void inspectorEl.offsetWidth;
+      inspectorEl.classList.add('pop');
+    }
   }
 
-  render();
+  render(false);
 })();
 
 /* --------------------------------------------------------------------------
    8. Credentials & Certificates Gallery (13 Verified Items)
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   8. Credentials & Certificates Hover-Preview Viewer (10 Verified Items)
+   -------------------------------------------------------------------------- */
 (() => {
-  const gallery = $('#cert-gallery');
+  const listEl = $('#cert-list');
   const filterWrap = $('#cert-filters');
-  if (!gallery) return;
+  const previewImg = $('#cert-preview-img');
+  const previewIssuer = $('#cert-preview-issuer');
+  const previewTitle = $('#cert-preview-title');
+  const expandBtn = $('#cert-expand-btn');
+  if (!listEl || !previewImg) return;
 
   const CERTS = [
     { cat: 'cloud-ai', issuer: 'Oracle', title: 'Oracle Cloud Infrastructure 2025 Foundations Associate', src: 'IMG-20260530-WA0014.jpg' },
     { cat: 'awards', issuer: 'HCL GUVI Hackathon', title: 'Certificate of Appreciation — UI/UX Design Winner', src: 'IMG-20260530-WA0009.jpg' },
     { cat: 'cloud-ai', issuer: 'Infosys Springboard', title: 'Python Concurrent Programming', src: 'IMG-20260530-WA0013.jpg' },
-    { cat: 'internship', issuer: 'E-Box Projects Lab', title: 'Generative AI Internship Certificate', src: 'EBPL_GenAI_Certificate.png' },
     { cat: 'internship', issuer: 'CodeBind Technologies', title: 'Python & AI/ML Internship Certificate', src: 'cropped_IMG20260711205716.jpg' },
     { cat: 'internship', issuer: 'CodeBind Technologies', title: 'DocMind AI Project Completion Certificate', src: 'cropped_IMG20260711205705.jpg' },
     { cat: 'cloud-ai', issuer: 'CodeBind Technologies', title: 'Data Science Workshop Certificate', src: 'cropped_IMG20260711205738.jpg' },
     { cat: 'awards', issuer: 'CodeBind Technologies', title: 'Corporate Training Placement Aptitude Test', src: 'cropped_IMG20260711205808.jpg' },
-    { cat: 'internship', issuer: 'HCL GUVI', title: 'Software Development Internship Offer Letter', src: 'IMG-20260530-WA0012.jpg' },
     { cat: 'internship', issuer: 'TVK Technologies', title: 'Digital Marketing & AI Internship Completion', src: 'cropped_IMG20260711205515.jpg' },
     { cat: 'cloud-ai', issuer: 'CSC Computer Education', title: 'Honours Diploma in Computer Applications (HDCA)', src: 'IMG-20260530-WA0005.jpg' },
     { cat: 'awards', issuer: 'District Sports Competition', title: 'Athletics (1500m) — District Winner (3rd Place)', src: 'WhatsApp Image 2026-05-31 at 12.30.23 PM.jpeg' }
   ];
 
+  let currentCert = CERTS[0];
+
+  function updatePreview(cert) {
+    currentCert = cert;
+    previewImg.style.opacity = '0.4';
+    previewImg.src = cert.src;
+    previewImg.alt = `${cert.issuer} — ${cert.title}`;
+    previewIssuer.textContent = cert.issuer;
+    previewTitle.textContent = cert.title;
+    requestAnimationFrame(() => {
+      previewImg.style.opacity = '1';
+    });
+  }
+
   function renderCerts(cat = 'all') {
     const items = cat === 'all' ? CERTS : CERTS.filter((c) => c.cat === cat);
-    gallery.innerHTML = items.map(
-      (c) => `
-      <button type="button" class="cert-tile" data-lightbox-src="${c.src}" data-lightbox-title="${c.issuer} — ${c.title}">
+    listEl.innerHTML = items
+      .map(
+        (c, i) => `
+      <button type="button" class="cert-row ${i === 0 ? 'on' : ''}" data-idx="${i}">
         <div>
           <small class="mono">${c.issuer}</small>
           <h4>${c.title}</h4>
         </div>
-        <span class="view-hint">View Credential ↗</span>
+        <span class="arrow-ind" aria-hidden="true">→</span>
       </button>
     `
-    ).join('');
-    bindLightboxTriggers(gallery);
+      )
+      .join('');
+
+    if (items.length) updatePreview(items[0]);
+
+    $$('.cert-row', listEl).forEach((row) => {
+      const cert = items[Number(row.dataset.idx)];
+      const hoverActivate = () => {
+        $$('.cert-row', listEl).forEach((r) => r.classList.toggle('on', r === row));
+        updatePreview(cert);
+      };
+      row.addEventListener('pointerenter', hoverActivate);
+      row.addEventListener('focus', hoverActivate);
+      row.addEventListener('click', () => {
+        hoverActivate();
+        const dlg = $('#lightbox-dialog');
+        const img = $('#lightbox-img');
+        const title = $('#lightbox-title');
+        if (dlg && img && title) {
+          img.src = cert.src;
+          img.alt = cert.title;
+          title.textContent = `${cert.issuer} — ${cert.title}`;
+          dlg.showModal();
+        }
+      });
+    });
   }
+
+  expandBtn?.addEventListener('click', () => {
+    const dlg = $('#lightbox-dialog');
+    const img = $('#lightbox-img');
+    const title = $('#lightbox-title');
+    if (dlg && img && title && currentCert) {
+      img.src = currentCert.src;
+      img.alt = currentCert.title;
+      title.textContent = `${currentCert.issuer} — ${currentCert.title}`;
+      dlg.showModal();
+    }
+  });
 
   filterWrap?.querySelectorAll('.cert-filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
