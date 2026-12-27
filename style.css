@@ -410,19 +410,20 @@ button {
 
 .hero-bg-word {
   position: absolute;
-  top: 15%;
+  top: 14%;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(82px, 15vw, 230px);
+  font-size: clamp(86px, 16vw, 240px);
   line-height: 0.85;
   letter-spacing: -0.055em;
-  color: rgba(14, 14, 14, 0.045);
+  color: rgba(14, 14, 14, 0.14);
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
   z-index: 1;
+  will-change: transform;
 }
 
 .hero-stage {
@@ -492,31 +493,34 @@ button {
   margin-top: 22px;
 }
 
-/* Hero Center Portrait */
+/* Hero Center Portrait — blended into white/grid stage like Kabir Sen reference */
 .hero-portrait-wrap {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-end;
+  align-self: end;
   z-index: 5;
+  margin-bottom: -96px;
 }
 
 .hero-portrait-card {
   position: relative;
-  width: clamp(270px, 28vw, 410px);
-  aspect-ratio: 4 / 4.8;
-  border-radius: 28px;
+  width: clamp(290px, 31vw, 440px);
+  aspect-ratio: 4 / 4.7;
   overflow: hidden;
-  background: #FFFFFF;
-  box-shadow: 0 36px 70px -28px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  background: transparent;
 }
 
 .hero-portrait-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 12%;
+  object-position: 50% top;
+  mix-blend-mode: multiply;
   display: block;
+  -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
 }
 
 /* Floating Glass Chips */
@@ -713,12 +717,33 @@ button {
 }
 
 /* ==========================================================================
-   2. SELECTED WORK (Kabir Sen Dark Folder-Tabbed Cards Showcase)
+   2. SELECTED WORK (Scroll-Driven Dark Folder-Tabbed Cards)
    ========================================================================== */
 .work-sec {
   background: #fff;
-  padding: 110px 56px 120px;
   border-top: 1px solid var(--line);
+}
+
+.work-stk {
+  padding: 96px 56px 56px;
+}
+
+@media (min-width: 1025px) {
+  .work-sec {
+    height: 460vh;
+    position: relative;
+  }
+
+  .work-stk {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 }
 
 .sec-head {
@@ -726,7 +751,7 @@ button {
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  margin-bottom: 56px;
+  margin-bottom: 36px;
   flex-wrap: wrap;
 }
 
@@ -829,6 +854,22 @@ button {
 /* Right Dark Folder Card Stage */
 .work-stage {
   position: relative;
+  min-height: 520px;
+}
+
+@media (min-width: 1025px) {
+  .work-stage .wk {
+    position: absolute;
+    inset: 0;
+    margin-top: 34px;
+    will-change: transform, opacity;
+  }
+}
+
+@media (max-width: 1024px) {
+  .work-stage .wk:not(.active-card) {
+    display: none;
+  }
 }
 
 .wk {
@@ -1121,12 +1162,66 @@ button {
 }
 
 /* ==========================================================================
-   4. EXPERIENCE & EDUCATION (Interactive Deck inspired by Kabir's #xp)
+   4. EXPERIENCE & EDUCATION (Scroll-Driven Interactive Deck)
    ========================================================================== */
 .exp-sec {
   background: #fff;
-  padding: 110px 56px;
   border-top: 1px solid var(--line);
+}
+
+.exp-stk {
+  padding: 96px 56px 56px;
+}
+
+@media (min-width: 1025px) {
+  .exp-sec {
+    height: 400vh;
+    position: relative;
+  }
+
+  .exp-stk {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.xbar {
+  margin-top: 28px;
+  height: 2px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.xbar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: var(--ink);
+  transition: width 0.15s linear;
+}
+
+/* Scroll-entry reveal animations */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .xp-wrap {

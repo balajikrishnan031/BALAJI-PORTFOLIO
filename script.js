@@ -5,6 +5,11 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (sec) => {
+  const r = sec.getBoundingClientRect();
+  const span = sec.offsetHeight - innerHeight;
+  return span > 0 ? cl(-r.top / span) : 0;
+};
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* --------------------------------------------------------------------------
@@ -164,12 +169,13 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
 })();
 
 /* --------------------------------------------------------------------------
-   5. Selected Work Showcase (6 Verified Projects)
+   5. Selected Work Showcase (Scroll-Driven Dark Folder-Tabbed Cards)
    -------------------------------------------------------------------------- */
 (() => {
+  const sec = $('#work');
   const picker = $('#work-picker');
   const stage = $('#work-stage');
-  if (!picker || !stage) return;
+  if (!sec || !picker || !stage) return;
 
   const PROJECTS = [
     {
@@ -254,34 +260,23 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     }
   ];
 
-  let activeIdx = 0;
+  // Build all picker pills
+  picker.innerHTML =
+    PROJECTS.map(
+      (p, i) => `
+    <button type="button" class="pi ${i === 0 ? 'act' : ''}" role="tab" aria-selected="${i === 0}" data-idx="${i}">
+      <span class="pi-left">
+        <span class="pi-num">${p.num}</span>
+        <span>${p.title}</span>
+      </span>
+      <span class="pi-badge">${p.metric}</span>
+    </button>
+  `
+    ).join('') +
+    `<div class="work-counter mono" id="work-counter">01 / ${String(PROJECTS.length).padStart(2, '0')} · Scroll to explore</div>`;
 
-  function renderPicker() {
-    picker.innerHTML =
-      PROJECTS.map(
-        (p, i) => `
-      <button type="button" class="pi ${i === activeIdx ? 'act' : ''}" role="tab" aria-selected="${i === activeIdx}" data-idx="${i}">
-        <span class="pi-left">
-          <span class="pi-num">${p.num}</span>
-          <span>${p.title}</span>
-        </span>
-        <span class="pi-badge">${p.metric}</span>
-      </button>
-    `
-      ).join('') +
-      `<div class="work-counter mono">${String(activeIdx + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')} · Click any project</div>`;
-
-    $$('.pi', picker).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeIdx = Number(btn.dataset.idx);
-        renderPicker();
-        renderCard();
-      });
-    });
-  }
-
-  function renderCard() {
-    const p = PROJECTS[activeIdx];
+  // Build all 6 cards into stage for smooth scroll-driven transitions
+  stage.innerHTML = PROJECTS.map((p, i) => {
     const visualHtml = p.isUxMock
       ? `<div class="ux-mock">
            <div class="ux-phone p1">
@@ -315,8 +310,8 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
       actions.push(`<button type="button" class="go ${p.liveUrl ? 'ghost' : ''}" data-lightbox-src="${p.img}" data-lightbox-title="${p.title}">Preview Screenshot</button>`);
     }
 
-    stage.innerHTML = `
-      <article class="wk">
+    return `
+      <article class="wk ${i === 0 ? 'active-card' : ''}" data-idx="${i}">
         <span class="tab"><em>${p.num}</em>${p.category} · ${p.year}</span>
         <div class="cv">
           <div class="res"><b>${p.metric}</b><small>${p.metricLabel}</small></div>
@@ -339,25 +334,91 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
         </div>
       </article>
     `;
+  }).join('');
 
-    bindLightboxTriggers(stage);
+  bindLightboxTriggers(stage);
+
+  const pills = $$('.pi', picker);
+  const cards = $$('.wk', stage);
+  const counter = $('#work-counter');
+  let manualIdx = 0;
+
+  function setActivePill(ai) {
+    pills.forEach((b, i) => {
+      const on = i === ai;
+      b.classList.toggle('act', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if (counter) {
+      counter.textContent = `${String(ai + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')} · Scroll or tap`;
+    }
   }
 
-  renderPicker();
-  renderCard();
+  function updateWorkOnScroll() {
+    const isDesktop = innerWidth > 1024;
+    if (!isDesktop) {
+      cards.forEach((c, i) => {
+        c.style.transform = '';
+        c.style.opacity = '';
+        c.style.zIndex = '';
+        c.style.pointerEvents = '';
+        c.classList.toggle('active-card', i === manualIdx);
+      });
+      setActivePill(manualIdx);
+      return;
+    }
+
+    const p = prog(sec);
+    const act = p * (PROJECTS.length - 1);
+    const ai = Math.round(act);
+    setActivePill(ai);
+
+    cards.forEach((c, i) => {
+      const d = i - act;
+      const ad = Math.abs(d);
+      const scale = 1 - Math.min(ad, 1.5) * 0.14;
+      const ty = d * 92;
+      const rot = d * 2;
+      const op = cl(1 - ad * 0.72);
+      c.style.transform = `translateY(${ty}%) rotate(${rot}deg) scale(${scale})`;
+      c.style.opacity = op;
+      c.style.zIndex = 30 - Math.round(ad * 4);
+      c.style.pointerEvents = ad < 0.45 ? 'auto' : 'none';
+    });
+  }
+
+  pills.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      if (innerWidth > 1024) {
+        const r = sec.getBoundingClientRect();
+        const span = sec.offsetHeight - innerHeight;
+        const targetTop = scrollY + r.top + (i / (PROJECTS.length - 1)) * span;
+        scrollTo({ top: targetTop, behavior: RM ? 'auto' : 'smooth' });
+      } else {
+        manualIdx = i;
+        updateWorkOnScroll();
+      }
+    });
+  });
+
+  addEventListener('scroll', updateWorkOnScroll, { passive: true });
+  addEventListener('resize', updateWorkOnScroll);
+  updateWorkOnScroll();
 })();
 
 /* --------------------------------------------------------------------------
    6. Experience & Roadmap Interactive Deck
    -------------------------------------------------------------------------- */
 (() => {
+  const sec = $('#experience');
   const listEl = $('#xp-list');
   const detailEl = $('#xp-detail');
   const cardEl = $('#xp-card');
   const counterEl = $('#xp-counter');
   const prevBtn = $('#xp-prev');
   const nextBtn = $('#xp-next');
-  if (!listEl || !detailEl || !cardEl) return;
+  const xbar = $('#xbar');
+  if (!sec || !listEl || !detailEl || !cardEl) return;
 
   const ROLES = [
     {
@@ -486,9 +547,23 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     }
   ];
 
-  let idx = 0;
+  let idx = -1;
 
-  function render() {
+  function goToRole(targetIdx) {
+    if (innerWidth > 1024) {
+      const r = sec.getBoundingClientRect();
+      const span = sec.offsetHeight - innerHeight;
+      const targetTop = scrollY + r.top + (targetIdx / (ROLES.length - 1)) * span;
+      scrollTo({ top: targetTop, behavior: RM ? 'auto' : 'smooth' });
+    } else {
+      render(targetIdx);
+    }
+  }
+
+  function render(newIdx) {
+    if (newIdx === idx) return;
+    idx = newIdx;
+
     listEl.innerHTML = ROLES.map(
       (r, i) => `
       <li class="${i === idx ? 'on' : ''}">
@@ -501,10 +576,7 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     ).join('');
 
     $$('button', listEl).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        idx = Number(btn.dataset.idx);
-        render();
-      });
+      btn.addEventListener('click', () => goToRole(Number(btn.dataset.idx)));
     });
 
     const r = ROLES[idx];
@@ -552,17 +624,19 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     bindLightboxTriggers(detailEl);
   }
 
-  prevBtn?.addEventListener('click', () => {
-    idx = (idx - 1 + ROLES.length) % ROLES.length;
-    render();
-  });
+  prevBtn?.addEventListener('click', () => goToRole((idx - 1 + ROLES.length) % ROLES.length));
+  nextBtn?.addEventListener('click', () => goToRole((idx + 1) % ROLES.length));
 
-  nextBtn?.addEventListener('click', () => {
-    idx = (idx + 1) % ROLES.length;
-    render();
-  });
+  function updateExpOnScroll() {
+    if (innerWidth <= 1024) return;
+    const p = prog(sec);
+    if (xbar) xbar.style.width = `${p * 100}%`;
+    const targetIdx = Math.min(ROLES.length - 1, Math.floor(p * ROLES.length * 0.99));
+    render(targetIdx);
+  }
 
-  render();
+  addEventListener('scroll', updateExpOnScroll, { passive: true });
+  render(0);
 })();
 
 /* --------------------------------------------------------------------------
@@ -733,6 +807,22 @@ function bindLightboxTriggers(root = document) {
   const sbar = $('#sbar');
   const fbig = $('#fbig');
   const clk = $('#clk');
+  const heroBg = $('.hero-bg-word');
+  const heroPortrait = $('.hero-portrait-wrap');
+
+  // Scroll-entry reveal observer
+  const revObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          revObs.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  $$('.reveal').forEach((el) => revObs.observe(el));
 
   let spans = [];
   if (fbig) {
@@ -746,6 +836,14 @@ function bindLightboxTriggers(root = document) {
     const maxScroll = document.documentElement.scrollHeight - innerHeight;
     if (sbar && maxScroll > 0) {
       sbar.style.transform = `scaleX(${cl(scrollY / maxScroll)})`;
+    }
+    if (!RM) {
+      if (heroBg && scrollY < innerHeight * 1.2) {
+        heroBg.style.transform = `translateX(-50%) translateY(${(scrollY * 0.18).toFixed(1)}px)`;
+      }
+      if (heroPortrait && scrollY < innerHeight * 1.2) {
+        heroPortrait.style.transform = `translateY(${(scrollY * 0.08).toFixed(1)}px)`;
+      }
     }
     if (!RM && fbig && spans.length) {
       const r = fbig.getBoundingClientRect();

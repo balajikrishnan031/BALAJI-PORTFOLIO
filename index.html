@@ -36,11 +36,11 @@
     <nav class="nav" id="nav" aria-label="Primary">
       <span class="pill" id="pill" aria-hidden="true"></span>
       <a href="#home" class="on">Home</a>
-      <a href="#work">Work</a>
       <a href="#about">About</a>
+      <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Toolkit</a>
-      <a href="#certifications">Credentials</a>
+      <a href="#certificates">Certificates</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -60,11 +60,11 @@
   <nav id="mobile-menu" class="mm" popover="auto" aria-label="Mobile navigation">
     <button class="mm-close" type="button" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu">&times;</button>
     <a href="#home">Home</a>
-    <a href="#work">Work</a>
     <a href="#about">About</a>
+    <a href="#work">Work</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Toolkit</a>
-    <a href="#certifications">Credentials</a>
+    <a href="#certificates">Certificates</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -139,39 +139,18 @@
       </div>
     </section>
 
-    <!-- 2. SELECTED WORK (Dark Folder-Tabbed Cards) -->
-    <section class="work-sec" id="work" tabindex="-1">
-      <div class="sec-head">
-        <div>
-          <div class="lbl mono"><i class="line"></i>(01) Selected Work</div>
-          <h2 class="sec-title">Featured <span>Projects.</span></h2>
-        </div>
-        <p class="sec-sub">Six real-world products — from Next.js file engines and local LLM mental health tools to national hackathon-winning UI/UX.</p>
-      </div>
-
-      <div class="work-grid">
-        <div class="work-picker" id="work-picker" role="tablist" aria-label="Select featured project">
-          <!-- Populated by script.js -->
-        </div>
-
-        <div class="work-stage" id="work-stage" role="tabpanel">
-          <!-- Populated by script.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. ABOUT & APPROACH -->
+    <!-- 2. ABOUT & WHO I AM (Second Section) -->
     <section class="about-sec" id="about" tabindex="-1">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div>
-          <div class="lbl mono"><i class="line"></i>(02) About Me</div>
-          <h2 class="sec-title">Who I Am &amp; <span>Approach.</span></h2>
+          <div class="lbl mono"><i class="line"></i>(01) Who I Am</div>
+          <h2 class="sec-title">About Me &amp; <span>Approach.</span></h2>
         </div>
         <p class="sec-sub">B.E. Computer Science &amp; Engineering (Honours) · University College of Engineering, Panruti (2023–2027).</p>
       </div>
 
       <div class="about-grid">
-        <div class="about-prose">
+        <div class="about-prose reveal">
           <p>
             I’m <strong>Balaji Parthiban</strong>, a B.E. Computer Science and Engineering student at the
             <strong>University College of Engineering, Panruti (Anna University Constituent College)</strong>, pursuing my degree with Honours (2023–2027) and currently maintaining an official <strong>CGPA of 8.34 / 10.00</strong>.
@@ -189,7 +168,7 @@
           </div>
         </div>
 
-        <div class="about-pillars">
+        <div class="about-pillars reveal">
           <div class="pillar-card">
             <h3>What I Build</h3>
             <div class="pillar-tags">
@@ -220,43 +199,70 @@
       </div>
     </section>
 
-    <!-- 4. EXPERIENCE & JOURNEY (Interactive Node & Card Deck) -->
-    <section class="exp-sec" id="experience" tabindex="-1">
-      <div class="sec-head">
-        <div>
-          <div class="lbl mono"><i class="line"></i>(03) Experience &amp; Roadmap</div>
-          <h2 class="sec-title">Where I’ve worked, <span>and what I shipped.</span></h2>
-        </div>
-        <p class="sec-sub">Internships, national hackathon recognition, and academic milestones from 2023 to 2027.</p>
-      </div>
-
-      <div class="xp-wrap">
-        <ul class="xl" id="xp-list" aria-label="Experience timeline">
-          <!-- Populated by script.js -->
-        </ul>
-
-        <div class="xd" id="xp-detail" aria-live="polite">
-          <!-- Populated by script.js -->
+    <!-- 3. SELECTED WORK (Scroll-Driven Dark Folder-Tabbed Cards) -->
+    <section class="work-sec" id="work" tabindex="-1">
+      <div class="work-stk">
+        <div class="sec-head">
+          <div>
+            <div class="lbl mono"><i class="line"></i>(02) Selected Work</div>
+            <h2 class="sec-title">Featured <span>Projects.</span></h2>
+          </div>
+          <p class="sec-sub">Keep scrolling to move through all six builds automatically — or tap any project pill to jump.</p>
         </div>
 
-        <div>
-          <div class="lt" id="xp-card">
+        <div class="work-grid">
+          <div class="work-picker" id="work-picker" role="tablist" aria-label="Select featured project">
             <!-- Populated by script.js -->
           </div>
-          <div class="xc">
-            <span class="mono" id="xp-counter">01 / 06</span>
-            <div class="xar-btns">
-              <button class="xar-btn" id="xp-prev" type="button" aria-label="Previous role">‹</button>
-              <button class="xar-btn" id="xp-next" type="button" aria-label="Next role">›</button>
-            </div>
+
+          <div class="work-stage" id="work-stage" role="tabpanel">
+            <!-- Populated by script.js -->
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 4. EXPERIENCE & JOURNEY (Scroll-Driven Interactive Deck) -->
+    <section class="exp-sec" id="experience" tabindex="-1">
+      <div class="exp-stk">
+        <div class="sec-head">
+          <div>
+            <div class="lbl mono"><i class="line"></i>(03) Experience &amp; Roadmap</div>
+            <h2 class="sec-title">Where I’ve worked, <span>and what I shipped.</span></h2>
+          </div>
+          <p class="sec-sub">Scroll down to step through internships, hackathon wins, and academic milestones.</p>
+        </div>
+
+        <div class="xp-wrap">
+          <ul class="xl" id="xp-list" aria-label="Experience timeline">
+            <!-- Populated by script.js -->
+          </ul>
+
+          <div class="xd" id="xp-detail" aria-live="polite">
+            <!-- Populated by script.js -->
+          </div>
+
+          <div>
+            <div class="lt" id="xp-card">
+              <!-- Populated by script.js -->
+            </div>
+            <div class="xc">
+              <span class="mono" id="xp-counter">01 / 06</span>
+              <div class="xar-btns">
+                <button class="xar-btn" id="xp-prev" type="button" aria-label="Previous role">‹</button>
+                <button class="xar-btn" id="xp-next" type="button" aria-label="Next role">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="xbar" aria-hidden="true"><i id="xbar"></i></div>
+      </div>
+    </section>
+
     <!-- 5. TOOLKIT / TECHNICAL EXPERTISE -->
     <section class="skills-sec" id="skills" tabindex="-1">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div>
           <div class="lbl mono"><i class="line"></i>(04) My Toolkit</div>
           <h2 class="sec-title">Technical <span>Expertise.</span></h2>
@@ -264,7 +270,7 @@
         <p class="sec-sub">Select any language, framework, AI engine, or cloud tool to inspect how I use it in production.</p>
       </div>
 
-      <div class="toolkit-grid">
+      <div class="toolkit-grid reveal">
         <div class="tool-pills" id="tool-pills">
           <!-- Populated by script.js -->
         </div>
@@ -275,17 +281,17 @@
       </div>
     </section>
 
-    <!-- 6. SPOTLIGHT & CREDENTIALS GALLERY -->
-    <section class="cert-sec" id="certifications" tabindex="-1">
-      <div class="sec-head">
+    <!-- 6. CERTIFICATES & SPOTLIGHT (Dedicated Section) -->
+    <section class="cert-sec" id="certificates" tabindex="-1">
+      <div class="sec-head reveal">
         <div>
-          <div class="lbl mono"><i class="line"></i>(05) Spotlight &amp; Credentials</div>
+          <div class="lbl mono"><i class="line"></i>(05) Certificates &amp; Spotlight</div>
           <h2 class="sec-title">Landmark Win &amp; <span>Certificates.</span></h2>
         </div>
-        <p class="sec-sub">National UI/UX hackathon recognition, Oracle Cloud certification, and 13 verified credentials.</p>
+        <p class="sec-sub">National UI/UX hackathon recognition, Oracle Cloud certification, and 12 verified credentials.</p>
       </div>
 
-      <article class="spotlight-card">
+      <article class="spotlight-card reveal">
         <div class="spotlight-img">
           <img src="IMG-20251116-WA0009(1).jpg" alt="Balaji Parthiban receiving HCL GUVI Engineering Hackathon 2025 recognition">
         </div>
@@ -302,7 +308,7 @@
         </div>
       </article>
 
-      <div class="cert-gallery" id="cert-gallery">
+      <div class="cert-gallery reveal" id="cert-gallery">
         <!-- Populated by script.js -->
       </div>
     </section>
